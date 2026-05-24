@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Leads</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="form-container">
+        <h1>Cadastro de Leads</h1>
+        <form id="lead-form" novalidate>
+          <div class="field-group">
+            <label for="nome">Nome</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              placeholder="Seu nome completo"
+              required
+            />
+            <span class="error-message" id="nome-error"></span>
+          </div>
+
+          <div class="field-group">
+            <label>Telefone</label>
+            <div class="phone-group">
+              <div class="phone-ddd">
+                <input
+                  type="text"
+                  id="ddd"
+                  name="ddd"
+                  placeholder="DDD"
+                  maxlength="2"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+              <div class="phone-number">
+                <input
+                  type="text"
+                  id="telefone"
+                  name="telefone"
+                  placeholder="Numero do telefone"
+                  maxlength="10"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+            </div>
+            <span class="error-message" id="telefone-error"></span>
+          </div>
+
+          <button type="submit" id="submit-btn">Cadastrar</button>
+        </form>
+
+        <div id="success-message" class="success-message" style="display:none;">
+          Lead cadastrado com sucesso!
+        </div>
+
+        <div id="error-api-message" class="error-api-message" style="display:none;"></div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
